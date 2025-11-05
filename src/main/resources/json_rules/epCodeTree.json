@@ -1,0 +1,42 @@
+{
+    "title": "EP Code Tree",
+    "$schema": "./epCodeTree.schema.json",
+    "description": "A decision tree to determine EP Codes based on Form and input data",
+    "version": "1.0",
+    "lastUpdatedDateTime" : "2025-11-01 T14:29:00Z",
+    "lastUpdatedBy" : "Phillip Wills - BAH",
+    "lastUpdatedComment" : "Initial creation of EP Code Tree logic",
+    "forms":[
+        {
+            "formCode": "686C",
+            "description": "Application Request to Add and/or Remove Dependents",
+            "epCodes": [
+                {
+                    "epCode": "130",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "INCAPABLE OF SELF SUPPORT",
+                            "operator": "=",
+                            "valueType": "Boolean",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "epCode": "020",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "INCAPABLE OF SELF SUPPORT",
+                            "operator": "=",
+                            "valueType": "Boolean",
+                            "value": true
+                        }
+                    ]
+                }
+
+            ]
+        }
+    ]
+}

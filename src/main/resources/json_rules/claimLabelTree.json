@@ -1,0 +1,320 @@
+{
+    "title": "Claim Label Tree",
+    "$schema": "./claimLabelTree.schema.json",
+    "description": "A decision tree to determine claim labels based on input and EP Code",
+    "version": "1.0",
+    "lastUpdatedDateTime" : "2025-11-01 T14:30:00Z",
+    "lastUpdatedBy" : "Phillip Wills - BAH",
+    "lastUpdatedComment" : "Initial creation of Claim Label Tree logic",
+    "epCodes":[
+        {
+            "epCode": "EP130",
+            "epCodeId": "130",
+            "claimLabels": [
+                {
+                    "claimLabel": "130DPEBNAJRE",
+                    "outcomeLabel": "eBenefits Dependency Adjustment Reject",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "130DAEBNPMCR",
+                    "outcomeLabel": "PMC eBenefits Dependency Adjustment Reject",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "130SSRD",
+                    "outcomeLabel": "Self Service - Removal of Dependent",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "130SSRD",
+                    "outcomeLabel": "Self Service - Removal of Dependent",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "130SSRDPMC",
+                    "outcomeLabel": "PMC - Self Service - Removal of Dependent",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "130SSRDE",
+                    "outcomeLabel": "Self Service - Removal of Dependent Exception",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "130SSRDPMCE",
+                    "outcomeLabel": "PMC - Self Service - Removal of Dependent Exception",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "130DPNEBNADJ",
+                    "outcomeLabel": "130 - Automated Dependency 686c",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "130DPNEBNADJ",
+                    "outcomeLabel": "130 - Automated Dependency 686c",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "130DPNEBNADJ",
+                    "outcomeLabel": "130 - Automated Dependency 686c",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "REMOVING DEPENDENT",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        },
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "MANUAL REVIEW",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        }
+                    ]
+                }
+
+            ]
+        },
+        {
+            "epCode": "EP020",
+            "epCodeId": "020",
+            "claimLabels": [
+                {
+                    "claimLabel": "020CPHLP",
+                    "outcomeLabel": "Helpless Child",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": false
+                        }
+                    ]
+                },
+                {
+                    "claimLabel": "020CPHLPPMC",
+                    "outcomeLabel": "PMC-Helpless Child",
+                    "conditions": [
+                        {
+                            "conditionType": "InputValue",
+                            "inputName": "RECEIVING PENSION",
+                            "operator": "Equals",
+                            "valueType": "Boolean",
+                            "value": true
+                        }
+                    ]
+                }  
+            ]
+        }
+    ]
+}

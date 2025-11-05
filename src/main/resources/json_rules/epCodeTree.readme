@@ -1,0 +1,130 @@
+EPcodeTree
+Overview
+
+EPcodeTree is a JSON-based decision tree framework designed for EP Code classification and automated processing.
+It enables rule-based logic to classify and assign EP Codes programmatically through a structured, hierarchical format.
+
+Table of Contents
+
+Description
+
+Structure
+
+Usage
+
+JSON Field Reference
+
+Versioning
+
+Metadata Fields
+
+Forms Structure
+
+EP Codes
+
+Conditions
+
+Description
+
+This repository defines a decision tree represented in JSON.
+Each node represents a decision point or classification rule that determines the correct EP Code assignment based on input conditions.
+
+Structure
+
+The JSON file uses a hierarchical tree model, where:
+
+Forms are the top-level entities.
+
+Each form contains multiple EP Codes.
+
+Each EP Code contains one or more conditions used to determine its applicability.
+
+Usage
+
+You can use this decision tree to:
+
+Classify EP Codes automatically based on defined rules.
+
+Navigate decision logic programmatically to determine the correct EP outcome.
+
+Automate code processing workflows by integrating the JSON structure into your backend systems or API layers.
+
+JSON Field Reference
+Versioning
+Field	Description
+version	Indicates the schema version of the decision tree.
+Major Version (X.0)	Used for breaking changes that affect backward compatibility (e.g., field deletions or data type changes).
+Example: 2.0 — due to field removal or data modification.
+Minor Version (1.x)	Used for non-breaking updates, such as adding new EP Codes or conditions.
+Example: 1.1 — due to the addition of a new default EP Code.
+Metadata Fields
+Field	Description
+lastUpdatedDateTime	System timestamp indicating when the most recent change was made. Useful for troubleshooting version-related issues.
+lastUpdatedBy	Identifies the user who made the last update.
+lastUpdatedComment	Describes what was changed.
+Example: “Added EP code 123 for formCode 686c.”
+Forms Structure
+Field	Description
+forms	Array containing one or more form objects.
+formCode	Unique identifier for each form.
+Note: Consider whether duplicates could exist or if formCode should be paired with another unique attribute.
+description	Optional human-readable summary of the form’s purpose.
+EP Codes
+
+Each form contains an array of epCodes, representing possible EP Code outcomes.
+
+Field	Description
+epCode	Unique EP Code for the form (verify uniqueness across forms).
+conditions	Array defining the logical requirements that must be met for the EP Code to apply.
+Conditions
+
+Each condition defines a rule used to evaluate input data.
+
+Field	Description
+conditionType	Determines the data source for evaluation.
+Types:
+• InputValue – Evaluates values received from form inputs.
+• ApiData – Evaluates values retrieved from external services.
+inputName	The name of the input field to evaluate (e.g., "INCAPABLE OF SELF SUPPORT").
+Note: Uppercasing is recommended for consistency and case-insensitive matching.
+operator	The evaluation operator.
+Supported Operators:
+• = (equal to)
+• > (greater than)
+• < (less than)
+value	The expected value to compare against.
+Can be a Boolean (true/false), string ("YES"/"NO"), or numeric threshold.
+Example Structure
+{
+  "version": "1.1",
+  "lastUpdatedDateTime": "2025-10-30T12:00:00Z",
+  "lastUpdatedBy": "adminUser",
+  "lastUpdatedComment": "Added EP code 123 for formCode 686c",
+  "forms": [
+    {
+      "formCode": "686c",
+      "description": "Dependency form",
+      "epCodes": [
+        {
+          "epCode": "123",
+          "conditions": [
+            {
+              "conditionType": "InputValue",
+              "inputName": "INCAPABLE OF SELF SUPPORT",
+              "operator": "=",
+              "value": "YES"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+Notes
+
+Consider enforcing uppercase for all inputName values to prevent case sensitivity issues.
+
+The versioning scheme should be updated whenever rules or structure are modified.
+
+This structure is designed for extensibility — new forms, EP Codes, or conditions can be added without impacting existing logic (for minor version updates).

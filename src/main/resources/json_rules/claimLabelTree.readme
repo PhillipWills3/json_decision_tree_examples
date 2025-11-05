@@ -1,0 +1,32 @@
+# Claim Label Tree
+
+## Overview
+This repository contains a JSON-based decision tree for claim labeling and classification.
+
+## File Description
+- `claimLabelTree.json` - A decision tree structure in JSON format used for categorizing and labeling claims
+
+## Usage
+The decision tree can be used to:
+- Classify incoming claims based on predefined criteria
+- Automate claim labeling processes
+- Provide consistent decision-making logic for claim processing
+
+## Structure
+The JSON file contains a hierarchical tree structure where each node represents a decision point or classification rule for processing claims.
+
+## Getting Started
+1. Load the JSON file into your application
+2. Parse the tree structure
+3. Traverse the tree based on claim attributes
+4. Apply the resulting labels or classifications
+
+## Requirements
+- JSON parser compatible with your programming language
+- Application logic to traverse the decision tree
+
+## Contributing
+When modifying the decision tree:
+- Ensure valid JSON syntax
+- Test all decision paths
+- Document any new classification criteria
